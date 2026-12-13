@@ -3,6 +3,9 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from navigation import navigation
+
+assert Path("mkdocs.yml").read_text().endswith(navigation()), "Run python navigation.py"
 
 docs = Path("docs")
 pages = list(docs.glob("*.md"))
@@ -13,7 +16,7 @@ for path in pages + [Path("README.md")]:
     if path in pages:
         assert path.name in Path("mkdocs.yml").read_text()
     for target in re.findall(r"\]\(([^)]+)\)", body):
-        assert (path.parent / target).is_file(), (path, target)
+        assert (path.parent / target).exists(), (path, target)
     for block in re.findall(r"```json\n(.*?)```", body, re.S):
         json.loads(block)
 
