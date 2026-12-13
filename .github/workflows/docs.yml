@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
-      - run: python check.py
-      - run: python -m mkdocs build --strict
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python release.py
+      - run: git diff --exit-code -- mkdocs.yml docs/index.md

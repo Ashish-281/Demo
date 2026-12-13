@@ -1,6 +1,6 @@
 # Developer guide · Build a file inventory
 
-Use Python 3.10 or later to test a client without a token. The two sample responses represents successive pages from the [files endpoint](reference.md).
+Use Python 3.10 or later to test a client without a token. The two sample responses represents successive pages from the [files endpoint](../api-reference/reference.md).
 
 Save this example as `inventory.py` and run `python inventory.py`.
 
@@ -31,9 +31,9 @@ f1 brief.pdf
 f2 budget.csv
 ```
 
-The callback keeps the transport seperate from the loop. To connect a client, supply a function that accepts a cursor and returns the decoded response. Follow the [request sequence](api-guide.md).
+The callback keeps the transport seperate from the loop. To connect a client, supply a function that accepts a cursor and returns the decoded response. Follow the [request sequence](../api-guide/api-guide.md).
 
 ## Related topics
 
-- [Test an empty folder](developer-guide/fixture.md)
-- [Export inventory rows to CSV](developer-guide/csv.md)
+- [Test an empty folder](fixture.md)
+- [Export inventory rows to CSV](csv.md)

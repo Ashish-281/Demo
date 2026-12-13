@@ -1,0 +1,6 @@
+docspace: docspace.yml
+commands:
+  - python -m pip install -r requirements.txt
+  - python navigation.py
+  - python check.py
+  - python -m mkdocs build --strict --clean

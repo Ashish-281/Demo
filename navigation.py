@@ -1,36 +1,59 @@
-"""Build MkDocs navigation from the CloudShelf demo manifests."""
-import yaml
+"""Generate MkDocs navigation and the landing page from the publication tree."""
 from pathlib import Path
+import yaml
+
+DOCS = Path("docs")
+
+
+def load(path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def indexed(items):
+    for number, item in enumerate(items, 1):
+        assert item["index"] == number, item
+        yield item
 
 
 def navigation():
-    entries = {}
-    sources = set()
-    ids = set()
-    for path in Path("spaces").glob("*/docspace.yml"):
-        space = yaml.safe_load(path.read_text(encoding="utf-8"))
-        assert space["id"] == path.parent.name and space["version"] == "1.2", path
-        assert space["leaves"] == ["docleaf.yml"], path
-        leaf = yaml.safe_load((path.parent / space["leaves"][0]).read_text(encoding="utf-8"))
-        assert leaf["id"] not in ids and leaf["title"] == space["title"], path
+    space = load(Path("docspace.yml"))
+    pages, leaves, ids = set(), set(), set()
+    nav = [{"Home": "index.md"}]
+    title = f'{space["title"]} {space["version"]}'
+    home = [f"# {title}", "", "Choose a guide to get started.", ""]
+    for ref in indexed(space["docleaves"]):
+        path = Path(ref["source"])
+        assert path in DOCS.glob("*/docleaf.yml") and path not in leaves, path
+        leaves.add(path)
+        leaf = load(path)
+        assert leaf["id"] not in ids, path
         ids.add(leaf["id"])
-        assert 2 <= len(leaf["topics"]) <= 10, path
-        items = []
-        for index, topic in enumerate(leaf["topics"], 1):
-            assert topic["index"] == index, (path, index)
-            source = (path.parent / topic["source"]).resolve().relative_to(Path("docs").resolve())
-            assert source not in sources, source
-            assert (Path("docs") / source).read_text(encoding="utf-8").splitlines()[0] == "# " + topic["title"], source
-            sources.add(source)
-            items.append({topic["title"]: source.as_posix()})
-        assert space["order"] not in entries, path
-        entries[space["order"]] = {space["title"]: items}
-    assert set(entries) == set(range(1, 8))
-    assert sources == {p.relative_to("docs") for p in Path("docs").rglob("*.md")}
-    return yaml.safe_dump({"nav": [entries[i] for i in sorted(entries)]}, allow_unicode=True, sort_keys=False)
+        start = len(pages)
+
+        def topics(items, level):
+            result = []
+            for item in indexed(items):
+                assert item["level"] == level, item
+                source = path.parent / item["source"]
+                assert source.parent == path.parent and source not in pages, source
+                assert source.read_text(encoding="utf-8").splitlines()[0] == "# " + item["title"], source
+                pages.add(source)
+                result.append({item["title"]: source.relative_to(DOCS).as_posix()})
+                if item.get("children"):
+                    result.append({"Related topics": topics(item["children"], level + 1)})
+            return result
+
+        entries = topics(leaf["topics"], 1)
+        assert 2 <= len(pages) - start <= 10, path
+        nav.append({leaf["title"]: entries})
+        home.append(f'- [{leaf["title"]}]({next(iter(entries[0].values()))})')
+    assert leaves == set(DOCS.rglob("docleaf.yml")) and len(leaves) == 7
+    assert pages == set(DOCS.rglob("*.md")) - {DOCS / "index.md"}
+    config = dict(site_name=title, theme="readthedocs", exclude_docs="**/docleaf.yml", nav=nav)
+    return yaml.safe_dump(config, sort_keys=False, allow_unicode=True), "\n".join(home) + "\n"
 
 
 if __name__ == "__main__":
-    config = Path("mkdocs.yml")
-    header = config.read_text(encoding="utf-8").split("nav:\n")[0]
-    config.write_text(header + navigation(), encoding="utf-8")
+    config, home = navigation()
+    Path("mkdocs.yml").write_text(config, encoding="utf-8")
+    (DOCS / "index.md").write_text(home, encoding="utf-8")

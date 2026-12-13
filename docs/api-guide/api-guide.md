@@ -28,9 +28,9 @@ curl 'https://api.cloudshelf.example/v1/files?folder=d7&limit=1&cursor=p2' \
 {"files":[{"id":"f2","name":"budget.csv"}],"next":null}
 ```
 
-Process the files before testing for a null cursor. Otherwise the final page is lost. See [AN-001](AN-001.md) for a regression test.
+Process the files before testing for a null cursor. Otherwise the final page is lost. See [AN-001](../application-note/AN-001.md) for a regression test.
 
 ## Related topics
 
-- [Restart after a cursor expires](api-guide/expired-cursor.md)
-- [Diagnose a rejected request](api-guide/permissions.md)
+- [Restart after a cursor expires](expired-cursor.md)
+- [Diagnose a rejected request](permissions.md)

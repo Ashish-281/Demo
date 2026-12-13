@@ -1,0 +1,16 @@
+id: api-reference-main
+title: API reference
+topics:
+- index: 1
+  title: API reference · List files
+  source: reference.md
+  level: 1
+  children:
+  - index: 1
+    title: File and page fields
+    source: schema.md
+    level: 2
+  - index: 2
+    title: Pagination limits and boundaries
+    source: limits.md
+    level: 2

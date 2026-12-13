@@ -1,0 +1,17 @@
+title: CloudShelf
+version: '1.2'
+docleaves:
+- index: 1
+  source: docs/quick-start/docleaf.yml
+- index: 2
+  source: docs/user-guide/docleaf.yml
+- index: 3
+  source: docs/developer-guide/docleaf.yml
+- index: 4
+  source: docs/api-guide/docleaf.yml
+- index: 5
+  source: docs/api-reference/docleaf.yml
+- index: 6
+  source: docs/application-note/docleaf.yml
+- index: 7
+  source: docs/release-notes/docleaf.yml

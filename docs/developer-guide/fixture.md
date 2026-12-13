@@ -1,6 +1,6 @@
 # Test an empty folder
 
-Save the [inventory example](../developer.md) as `inventory.py`. Add the following test at the end of the file and run `python inventory.py`.
+Save the [inventory example](developer.md) as `inventory.py`. Add the following test at the end of the file and run `python inventory.py`.
 
 ```python
 calls = []

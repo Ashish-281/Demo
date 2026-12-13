@@ -1,0 +1,16 @@
+id: user-guide-main
+title: User guide
+topics:
+- index: 1
+  title: User guide · Manage a review
+  source: user-guide.md
+  level: 1
+  children:
+  - index: 1
+    title: Choose a review role
+    source: roles.md
+    level: 2
+  - index: 2
+    title: Trace unexpected access
+    source: access-audit.md
+    level: 2

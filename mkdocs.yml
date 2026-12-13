@@ -1,31 +1,40 @@
 site_name: CloudShelf 1.2
 theme: readthedocs
+exclude_docs: '**/docleaf.yml'
 nav:
+- Home: index.md
 - Quick start:
-  - Quick start · Publish a file: index.md
-  - Verify the uploaded copy: quick-start/verify-upload.md
-  - Resolve a pending upload: quick-start/pending-upload.md
+  - Quick start · Publish a file: quick-start/index.md
+  - Related topics:
+    - Verify the uploaded copy: quick-start/verify-upload.md
+    - Resolve a pending upload: quick-start/pending-upload.md
 - User guide:
-  - User guide · Manage a review: user-guide.md
-  - Choose a review role: user-guide/roles.md
-  - Trace unexpected access: user-guide/access-audit.md
+  - User guide · Manage a review: user-guide/user-guide.md
+  - Related topics:
+    - Choose a review role: user-guide/roles.md
+    - Trace unexpected access: user-guide/access-audit.md
 - Developer guide:
-  - Developer guide · Build a file inventory: developer.md
-  - Test an empty folder: developer-guide/fixture.md
-  - Export inventory rows to CSV: developer-guide/csv.md
+  - Developer guide · Build a file inventory: developer-guide/developer.md
+  - Related topics:
+    - Test an empty folder: developer-guide/fixture.md
+    - Export inventory rows to CSV: developer-guide/csv.md
 - API guide:
-  - API guide · Read two pages: api-guide.md
-  - Restart after a cursor expires: api-guide/expired-cursor.md
-  - Diagnose a rejected request: api-guide/permissions.md
+  - API guide · Read two pages: api-guide/api-guide.md
+  - Related topics:
+    - Restart after a cursor expires: api-guide/expired-cursor.md
+    - Diagnose a rejected request: api-guide/permissions.md
 - API reference:
-  - API reference · List files: reference.md
-  - File and page fields: api-reference/schema.md
-  - Pagination limits and boundaries: api-reference/limits.md
+  - API reference · List files: api-reference/reference.md
+  - Related topics:
+    - File and page fields: api-reference/schema.md
+    - Pagination limits and boundaries: api-reference/limits.md
 - Application note:
-  - AN-001 · Recover the last file in an export: AN-001.md
-  - Compare request and export counts: application-note/trace.md
-  - Run the export regression tests: application-note/regression.md
+  - AN-001 · Recover the last file in an export: application-note/AN-001.md
+  - Related topics:
+    - Compare request and export counts: application-note/trace.md
+    - Run the export regression tests: application-note/regression.md
 - Release notes:
-  - Release notes · CloudShelf 1.2.0: releases.md
-  - Check an integration before upgrading: release-notes/upgrade.md
-  - Verify the release after rollout: release-notes/smoke-test.md
+  - Release notes · CloudShelf 1.2.0: release-notes/releases.md
+  - Related topics:
+    - Check an integration before upgrading: release-notes/upgrade.md
+    - Verify the release after rollout: release-notes/smoke-test.md

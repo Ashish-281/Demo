@@ -1,0 +1,16 @@
+id: api-guide-main
+title: API guide
+topics:
+- index: 1
+  title: API guide · Read two pages
+  source: api-guide.md
+  level: 1
+  children:
+  - index: 1
+    title: Restart after a cursor expires
+    source: expired-cursor.md
+    level: 2
+  - index: 2
+    title: Diagnose a rejected request
+    source: permissions.md
+    level: 2

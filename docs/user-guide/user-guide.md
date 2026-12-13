@@ -19,5 +19,5 @@ If the reviewer can still open the file, check **Launch > Share**. Folder member
 
 ## Related topics
 
-- [Choose a review role](user-guide/roles.md)
-- [Trace unexpected access](user-guide/access-audit.md)
+- [Choose a review role](roles.md)
+- [Trace unexpected access](access-audit.md)

@@ -4,26 +4,34 @@ CloudShelf is a fictional shared drive. Its UI and API are examples for editoria
 
 | Document | What you can do |
 | --- | --- |
-| [Quick start](docs/index.md) | Publish your first file |
-| [User guide](docs/user-guide.md) | Grant and revoke access |
-| [Developer guide](docs/developer.md) | Build an offline file inventory |
-| [API guide](docs/api-guide.md) | Walk through a paginated request |
-| [API reference](docs/reference.md) | Check fields, limits and errors |
-| [Application note](docs/AN-001.md) | Diagnose a missing file in an export |
-| [Release notes](docs/releases.md) | Prepare for version 1.2 |
+| [Quick start](docs/quick-start/index.md) | Publish your first file |
+| [User guide](docs/user-guide/user-guide.md) | Grant and revoke access |
+| [Developer guide](docs/developer-guide/developer.md) | Build an offline file inventory |
+| [API guide](docs/api-guide/api-guide.md) | Walk through a paginated request |
+| [API reference](docs/api-reference/reference.md) | Check fields, limits and errors |
+| [Application note](docs/application-note/AN-001.md) | Diagnose a missing file in an export |
+| [Release notes](docs/release-notes/releases.md) | Prepare for version 1.2 |
 
 ## Run the demo
 
 Start a branch with `git switch -c docs/editorial-review`. Review only docs/ for intentional spelling and grammar errors. Leave commands, identifiers and sample data intact. Compare your findings with [the facilitator key](workshop/key.md) after review.
 
-With Python 3.10 or later, run `python -m pip install -r requirements.txt` and `python check.py` from the repository root. For a local site, run `python -m mkdocs serve`. Open http://127.0.0.1:8000.
+## Publication structure
 
-Submit a pull request with before-and-after examples. Ask a peer to check the rendered pages and technical meaning before merging. Keep main as a reusable exercise by closing practice pull requests without merging.
+[docspace.yml](docspace.yml) orders the seven DocLeaves. Each folder under [docs](docs/) holds its own docleaf.yml and Markdown sources. The [Quick Start DocLeaf](docs/quick-start/docleaf.yml) shows a level 1 topic with two level 2 children. Each sibling list starts at index 1. Resolve topic paths relative to the DocLeaf and keep titles identical to Markdown H1 headings.
 
-## DocSpace and DocLeaf structure
+To add a topic, put the Markdown file beside its DocLeaf and insert an entry under the appropriate parent’s children. Renumber siblings in reading order. Each guide supports 2–10 topics. The YAML conventions are specific to this demo.
 
-Each of the seven [spaces](spaces/) defines one publication. This repository uses a sample YAML convention for the exercise. It has not been tested with an internal Bitbucket publisher.
+## Generate the site
 
-For example, [the developer DocSpace](spaces/developer-guide/docspace.yml) sets the publication ID, title, version, navigation order and leaf list. Its [DocLeaf](spaces/developer-guide/docleaf.yml) indexes three Markdown topics, starting with [the inventory example](docs/developer.md). Resolve each path relative to the manifest that contains it. Keep each topic title identical to its Markdown H1. Each leaf accepts 2–10 topics. List them in reading order with consecutive index values starting at 1.
+From the repository root with Python 3.10 or later, run the following commands in a virtual environment.
 
-Edit the Markdown for prose changes. After adding or reordering topics, renumber the entries and run `python navigation.py`. To reorder publications, swap their order values and run `python navigation.py` to regenerate the navigation in mkdocs.yml. Run `python check.py` before committing. CI checks that every Markdown page appears exactly once and that the generated navigation matches the committed configuration.
+```sh
+python -m pip install PyYAML==6.0.3
+python release.py
+python -m mkdocs serve
+```
+
+The release runner executes [dsc_release.yml](dsc_release.yml) in order. It installs dependencies, generates navigation and the landing page, validates topics and examples, then builds HTML in site/. Preview at http://127.0.0.1:8000.
+
+Commit the generated mkdocs.yml and docs/index.md with source changes. CI regenerates both files and checks for differences. Submit a pull request for peer review. Close practice pull requests without merging to preserve the exercise.

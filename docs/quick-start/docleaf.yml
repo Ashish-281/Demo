@@ -1,0 +1,16 @@
+id: quick-start-main
+title: Quick start
+topics:
+- index: 1
+  title: Quick start · Publish a file
+  source: index.md
+  level: 1
+  children:
+  - index: 1
+    title: Verify the uploaded copy
+    source: verify-upload.md
+    level: 2
+  - index: 2
+    title: Resolve a pending upload
+    source: pending-upload.md
+    level: 2

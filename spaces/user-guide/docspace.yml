@@ -1,6 +1,0 @@
-id: user-guide
-title: User guide
-version: '1.2'
-order: 2
-leaves:
-- docleaf.yml

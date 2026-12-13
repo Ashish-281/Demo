@@ -1,0 +1,16 @@
+id: developer-guide-main
+title: Developer guide
+topics:
+- index: 1
+  title: Developer guide · Build a file inventory
+  source: developer.md
+  level: 1
+  children:
+  - index: 1
+    title: Test an empty folder
+    source: fixture.md
+    level: 2
+  - index: 2
+    title: Export inventory rows to CSV
+    source: csv.md
+    level: 2

@@ -8,4 +8,4 @@ If the upload still shows **Pending**, keep the original tab open. Reconnect to 
 | Two copies | Compare both previews and identify the draft to share. |
 | No file | Check the original tab. Retry once only if the transfer failed. |
 
-After the transfer finishes, [invite a reviewer](../user-guide.md).
+After the transfer finishes, [invite a reviewer](../user-guide/user-guide.md).

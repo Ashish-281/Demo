@@ -1,0 +1,16 @@
+id: release-notes-main
+title: Release notes
+topics:
+- index: 1
+  title: Release notes · CloudShelf 1.2.0
+  source: releases.md
+  level: 1
+  children:
+  - index: 1
+    title: Check an integration before upgrading
+    source: upgrade.md
+    level: 2
+  - index: 2
+    title: Verify the release after rollout
+    source: smoke-test.md
+    level: 2
