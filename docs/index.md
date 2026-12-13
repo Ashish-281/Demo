@@ -11,3 +11,8 @@ Use a CloudShelf 1.2 workspace where you have the Editor role. Have a small PDF 
 If you see **Pending**, check your internet conection before uploading again. A second upload can create a duplicate.
 
 The file is private until you [invite a reviewer](user-guide.md).
+
+## Related topics
+
+- [Verify the uploaded copy](quick-start/verify-upload.md)
+- [Resolve a pending upload](quick-start/pending-upload.md)

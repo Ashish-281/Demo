@@ -1,3 +1,12 @@
 id: quick-start-main
-title: Quick start · Publish a file
-source: ../../docs/index.md
+title: Quick start
+topics:
+- index: 1
+  title: Quick start · Publish a file
+  source: ../../docs/index.md
+- index: 2
+  title: Verify the uploaded copy
+  source: ../../docs/quick-start/verify-upload.md
+- index: 3
+  title: Resolve a pending upload
+  source: ../../docs/quick-start/pending-upload.md

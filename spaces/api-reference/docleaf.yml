@@ -1,3 +1,12 @@
 id: api-reference-main
-title: API reference · List files
-source: ../../docs/reference.md
+title: API reference
+topics:
+- index: 1
+  title: API reference · List files
+  source: ../../docs/reference.md
+- index: 2
+  title: File and page fields
+  source: ../../docs/api-reference/schema.md
+- index: 3
+  title: Pagination limits and boundaries
+  source: ../../docs/api-reference/limits.md

@@ -17,3 +17,8 @@ The web app now clears **Pending** after a successful reconnect. Previously, the
 ## Known issue
 
 A renamed file can appear under its prevoius name in search for up to one minute. Open the parent folder to verify the current name before renaming it again.
+
+## Related topics
+
+- [Check an integration before upgrading](release-notes/upgrade.md)
+- [Verify the release after rollout](release-notes/smoke-test.md)

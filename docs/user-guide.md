@@ -16,3 +16,8 @@ Ask the reviewer to open the invitation with the account you entered. If they se
 Open **Share**, select the role beside the reviewer's name and choose **Remove access**. Confirm the change. The direct grant disappears immediately.
 
 If the reviewer can still open the file, check **Launch > Share**. Folder members inherit access. Removing a folder member affects every file in that folder, so check with the folder owner first.
+
+## Related topics
+
+- [Choose a review role](user-guide/roles.md)
+- [Trace unexpected access](user-guide/access-audit.md)

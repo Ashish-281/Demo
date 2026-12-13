@@ -26,3 +26,8 @@ HTTP 200 returns a JSON object. The `files` array contains objects with string f
 | 410 | Expired cursor | Discard the partial inventory and restart |
 
 See the [API guide](api-guide.md) for example requests.
+
+## Related topics
+
+- [File and page fields](api-reference/schema.md)
+- [Pagination limits and boundaries](api-reference/limits.md)

@@ -1,3 +1,12 @@
 id: application-note-main
-title: AN-001 · Recover the last file in an export
-source: ../../docs/AN-001.md
+title: Application note
+topics:
+- index: 1
+  title: AN-001 · Recover the last file in an export
+  source: ../../docs/AN-001.md
+- index: 2
+  title: Compare request and export counts
+  source: ../../docs/application-note/trace.md
+- index: 3
+  title: Run the export regression tests
+  source: ../../docs/application-note/regression.md

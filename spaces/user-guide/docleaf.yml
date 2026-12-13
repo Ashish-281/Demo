@@ -1,3 +1,12 @@
 id: user-guide-main
-title: User guide · Manage a review
-source: ../../docs/user-guide.md
+title: User guide
+topics:
+- index: 1
+  title: User guide · Manage a review
+  source: ../../docs/user-guide.md
+- index: 2
+  title: Choose a review role
+  source: ../../docs/user-guide/roles.md
+- index: 3
+  title: Trace unexpected access
+  source: ../../docs/user-guide/access-audit.md

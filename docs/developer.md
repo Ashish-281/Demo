@@ -32,3 +32,8 @@ f2 budget.csv
 ```
 
 The callback keeps the transport seperate from the loop. To connect a client, supply a function that accepts a cursor and returns the decoded response. Follow the [request sequence](api-guide.md).
+
+## Related topics
+
+- [Test an empty folder](developer-guide/fixture.md)
+- [Export inventory rows to CSV](developer-guide/csv.md)
