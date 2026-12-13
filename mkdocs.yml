@@ -1,0 +1,10 @@
+site_name: CloudShelf 1.2
+theme: readthedocs
+nav:
+  - Quick start: index.md
+  - User guide: user-guide.md
+  - Developer guide: developer.md
+  - API guide: api-guide.md
+  - API reference: reference.md
+  - Application note: AN-001.md
+  - Release notes: releases.md
